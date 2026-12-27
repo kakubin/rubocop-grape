@@ -35,7 +35,8 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.1'
+          # sigstore-cli does not work with the json bundled in Ruby 4.1.
+          ruby-version: '4.0'
           bundler-cache: false
 
       - name: Verify the tag matches the gem version and is on main
