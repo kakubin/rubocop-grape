@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.authors = ['Akito Hikasa']
   spec.email = ['wetsand.wfs@gmail.com']
 
-  spec.summary = 'Automatice Grape code style checking tool.'
+  spec.summary = 'Automatic Grape code style checking tool.'
   spec.description = <<~DESCRIPTION
     Automatic Grape code style checking tool.
     A RuboCop extension focused on enforcing Grape best practices and coding conventions.
@@ -23,7 +23,7 @@ Gem::Specification.new do |spec|
 
   spec.metadata['homepage_uri'] = spec.homepage
   spec.metadata['source_code_uri'] = spec.homepage
-  spec.metadata['changelog_uri'] = 'https://github.com/kakubin/rubocop-grape/blob/master/CHANGELOG.md'
+  spec.metadata['changelog_uri'] = 'https://github.com/kakubin/rubocop-grape/blob/main/CHANGELOG.md'
   spec.metadata['default_lint_roller_plugin'] = 'RuboCop::Grape::Plugin'
 
   spec.files = `git ls-files bin config lib LICENSE.txt README.md`.split($RS)

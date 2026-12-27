@@ -1,6 +1,6 @@
 # RuboCop Grape
 
-[![Actions Status](https://github.com/kakubin/rubocop-grape/workflows/Ruby/badge.svg?branch=main)](https://github.com/kakubin/rubocop-grape/actions?query=workflow%3ARuby)
+[![Ruby](https://github.com/kakubin/rubocop-grape/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/kakubin/rubocop-grape/actions/workflows/main.yml?query=branch%3Amain)
 
 [RuboCop](https://github.com/rubocop/rubocop) extension for [Grape](https://rubygems.org/gems/grape/versions/0.16.2).
 
