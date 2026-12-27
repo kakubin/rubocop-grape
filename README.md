@@ -43,6 +43,14 @@ cops together with the standard cops.
 > [!NOTE]
 > The plugin system is supported in RuboCop 1.72+. In earlier versions, use `require` instead of `plugins`.
 
+## Releasing
+
+Gems are published from GitHub Actions with [Trusted Publishing](https://guides.rubygems.org/trusted-publishing/), never from a local machine.
+
+1. Update `lib/rubocop/grape/version.rb` and `CHANGELOG.md`, and merge them into `main`.
+2. Run `bundle exec rake release` on an up-to-date `main`. This only pushes the `vX.Y.Z` tag.
+3. Approve the `release` environment deployment on GitHub.
+
 ## Contributing
 
 Bug reports and pull requests are welcome on GitHub at https://github.com/kakubin/rubocop-grape.
