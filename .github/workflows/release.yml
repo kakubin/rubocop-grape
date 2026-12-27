@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/main.yml
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # Trusted Publishing and sigstore signing
+
+    # This job can publish the gem, so it must not run `bundle install`, use a
+    # dependency cache, or load development dependencies.
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.1'
+          bundler-cache: false
+
+      - name: Verify the tag matches the gem version and is on main
+        run: |
+          version="$(ruby -r./lib/rubocop/grape/version -e 'print RuboCop::Grape::VERSION')"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match gem version $version"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::Tagged commit is not on main"
+            exit 1
+          fi
+
+      - name: Build
+        run: |
+          gem build rubocop-grape.gemspec
+          sha256sum rubocop-grape-*.gem
+          tar -xOf rubocop-grape-*.gem data.tar.gz | tar -tz
+
+      # Signed explicitly because `gem push` falls back to an unsigned push when
+      # its automatic signing fails.
+      - name: Sign
+        run: gem exec sigstore-cli:0.2.3 sign rubocop-grape-*.gem --bundle gem.sigstore.json
+
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+
+      - name: Publish
+        run: gem push rubocop-grape-*.gem --attestation gem.sigstore.json
