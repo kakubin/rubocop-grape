@@ -14,7 +14,7 @@ RSpec.describe RuboCop::Cop::Grape::RouteParamGrouping, :config do
     it 'offense detected' do
       expect_offense(<<~RUBY)
         get ':id' do
-            ^^^^^ Use route_param for route parameters
+            ^^^^^ Use route_param for route parameter
         end
       RUBY
     end
@@ -24,17 +24,17 @@ RSpec.describe RuboCop::Cop::Grape::RouteParamGrouping, :config do
     it 'offense detected' do
       expect_offense(<<~RUBY)
         get ':id', requirements: { id: /[0-9]*/ }  do
-            ^^^^^ Use route_param for route parameters
+            ^^^^^ Use route_param for route parameter
         end
       RUBY
     end
   end
 
-  context 'ss' do
+  context 'with a path containing a route parameter' do
     it 'offense detected' do
       expect_offense(<<~RUBY)
         get 'books/:id' do
-            ^^^^^^^^^^^ Use route_param for route parameters
+            ^^^^^^^^^^^ Use route_param for route parameter
         end
       RUBY
     end
