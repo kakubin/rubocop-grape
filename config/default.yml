@@ -13,6 +13,11 @@ Grape/AbcSize:
   Max: 20
   CountRepeatedAttributes: true
 
+Grape/Desc:
+  Description: 'Checks that every endpoint has a description defined by `desc`.'
+  Enabled: true
+  VersionAdded: '0.7.0'
+
 Grape/FieldName:
   EnforcedStyle: snake_case
   SupportedStyles:
