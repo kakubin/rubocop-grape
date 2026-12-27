@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### New features
+
+- New cop `Grape/Desc` checks that every endpoint has a description. ([@kakubin][])
+
 ## [0.6.1] - 2026-12-27
 
 ### Changes
