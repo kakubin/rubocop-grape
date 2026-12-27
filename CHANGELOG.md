@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-27
+
+### Changes
+
+- Support Ruby 4.0 and 4.1. ([@kakubin][])
+- [#20](https://github.com/kakubin/rubocop-grape/pull/20): Publish the gem with Trusted Publishing and sigstore attestations. ([@kakubin][])
+- [#20](https://github.com/kakubin/rubocop-grape/pull/20): Require MFA to push the gem. ([@kakubin][])
+
 ## [0.5.0] - 2025-02-17
 
 ### New features
