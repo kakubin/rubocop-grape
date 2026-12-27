@@ -1,8 +1,10 @@
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-27
+
 ### New features
 
-- New cop `Grape/Desc` checks that every endpoint has a description. ([@kakubin][])
+- [#23](https://github.com/kakubin/rubocop-grape/pull/23): New cop `Grape/Desc` checks that every endpoint has a description. ([@kakubin][])
 
 ## [0.6.1] - 2026-12-27
 
